@@ -2,6 +2,7 @@
 
 {{- /* Shared SEO values, computed once and reused by every tag below. */ -}}
 {{- $isPost := and .IsPage (eq .Section "posts") -}}
+{{- $pageTitle := cond .IsHome .Site.Title .Title -}}
 
 {{- /* Canonical. Paginated list pages point at themselves, not at page 1,
        so /posts/page/2/ and friends can be indexed on their own. */ -}}
@@ -79,7 +80,7 @@
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:locale" content="{{ .Site.Params.ogLocale | default "en_US" }}">
 <meta property="og:type" content="{{ cond $isPost "article" "website" }}">
-<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $canonical }}">
 {{- if $isPost }}
@@ -97,7 +98,7 @@
 
 {{- /* Twitter Card tags */ -}}
 <meta name="twitter:card" content="{{ cond (ne $image "") "summary_large_image" "summary" }}">
-<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:title" content="{{ $pageTitle }}">
 <meta name="twitter:description" content="{{ $description }}">
 
 {{- /* Featured image for social sharing */ -}}
