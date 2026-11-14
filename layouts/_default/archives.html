@@ -3,7 +3,7 @@
   <h1>{{ .Title }}</h1>
 </header>
 
-{{ $pages := where .Site.RegularPages "Section" "posts" }}
+{{ $pages := partial "posts.html" . }}
 {{ range $pages.GroupByDate "2006" }}
 <section class="archive-posts">
   <h2 class="archive-year">{{ .Key }}</h2>

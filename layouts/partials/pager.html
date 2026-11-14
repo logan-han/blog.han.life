@@ -2,7 +2,7 @@
        and the first call fixes the collection, so the home page's posts-only list is set here. */ -}}
 {{- $pager := false -}}
 {{- if .IsHome -}}
-  {{- $pager = .Paginate (where .Site.RegularPages "Section" "posts") -}}
+  {{- $pager = .Paginate (partial "posts.html" .) -}}
 {{- else if in (slice "section" "term") .Kind -}}
   {{- $pager = .Paginator -}}
 {{- end -}}

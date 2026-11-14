@@ -1,5 +1,5 @@
 [
-{{- $pages := where .Site.RegularPages "Section" "posts" -}}
+{{- $pages := partial "posts.html" . -}}
 {{- range $i, $page := $pages -}}
   {{- if $i }},{{ end }}
   {

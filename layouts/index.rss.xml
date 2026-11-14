@@ -1,5 +1,4 @@
-{{- /* Hugo's built-in RSS template (v0.166.0), with the home feed cut down to posts:
-       site.RegularPages also holds the Archives and Search pages. */ -}}
+{{- /* Hugo's built-in RSS template (v0.166.0), with the home feed cut down to posts. */ -}}
 {{- $authorEmail := "" }}
 {{- with site.Params.author }}
 	{{- if reflect.IsMap . }}
@@ -20,7 +19,7 @@
 	{{- end }}
 {{- end }}
 
-{{- $pages := where .Site.RegularPages "Section" "posts" }}
+{{- $pages := partial "posts.html" . }}
 {{- $limit := .Site.Config.Services.RSS.Limit }}
 {{- if ge $limit 1 }}
 	{{- $pages = $pages | first $limit }}
