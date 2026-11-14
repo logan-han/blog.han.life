@@ -1,6 +1,6 @@
 baseURL = "https://blog.han.life/"
 title = "Logan's Nest"
-languageCode = "en-au"
+locale = "en-au"
 summarylength = 30
 enableEmoji = true
 enableRobotsTXT = true
