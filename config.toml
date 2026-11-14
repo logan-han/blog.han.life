@@ -9,30 +9,16 @@ enableRobotsTXT = true
 pagerSize = 20
 
 [params]
-env = "production"
-title = "Logan's Nest"
 description = "Field notes on AWS, Linux, networking and automation from a Melbourne platform engineer."
-keywords = ["AWS", "DevOps", "Linux", "Platform engineering", "Melbourne"]
 ogLocale = "en_AU"
 images = ["images/og-default.png"]
 author = "Logan Han"
 dateFormat = "2 January, 2006"
-defaultTheme = "dark"
-disableThemeToggle = true
 hideFooter = true
 ShowReadingTime = true
-ShowShareButtons = false
 ShowPostNavLinks = true
 ShowBreadCrumbs = true
-ShowCodeCopyButtons = true
 ShowWordCount = true
-ShowRssButtonInSectionTermList = true
-UseHugoToc = true
-disableSpecial1stPost = false
-disableScrollToTop = false
-comments = false
-hidemeta = false
-hideSummary = false
 showtoc = true
 tocopen = true
 
@@ -47,21 +33,6 @@ url = "https://github.com/logan-han"
 [[params.socialIcons]]
 name = "email"
 url = "mailto:logan@thisdomain"
-
-
-[params.cover]
-hidden = true
-hiddenInList = true
-hiddenInSingle = true
-
-[params.fuseOpts]
-isCaseSensitive = false
-shouldSort = true
-location = 0
-distance = 1000
-threshold = 0.4
-minMatchCharLength = 0
-keys = ["title", "permalink", "summary", "content"]
 
 [menu]
 [[menu.main]]
