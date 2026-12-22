@@ -1,0 +1,6 @@
+{{- /* A short run of posts, date then title: related posts and each year of the archive. */ -}}
+<ul class="rows">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}"><span>{{ .Date.Format site.Params.dateFormat }}</span> {{ .Title }}</a></li>
+  {{- end }}
+</ul>

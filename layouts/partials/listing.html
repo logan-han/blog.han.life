@@ -1,0 +1,42 @@
+{{- /* Posts as a printed listing, newest first. Every row is in the page, and assets/js/listing.js
+       sorts and filters them. Call with a dict: pages, and find to add the search box and topic menu. */ -}}
+{{- $total := len .pages -}}
+{{ if .find }}
+<form class="find">
+  <label>Find <input name="q" type="search" placeholder="lambda, vpn, tax" autocomplete="off"></label>
+  <label>Topic
+    <select name="topic">
+      <option value="">All topics</option>
+      {{- range site.Taxonomies.tags.ByCount }}
+      <option value="{{ .Page.Title }}">{{ .Page.Title }} ({{ .Count }})</option>
+      {{- end }}
+    </select>
+  </label>
+  <output>{{ $total }} posts</output>
+</form>
+{{ end }}
+
+<table class="listing">
+  <thead>
+    <tr>
+      <th scope="col" class="date" aria-sort="descending"><button type="button" data-sort="date">Date</button></th>
+      <th scope="col" class="title"><button type="button" data-sort="title">Title</button></th>
+      <th scope="col" class="topics">Topics</th>
+      <th scope="col" class="words"><button type="button" data-sort="words">Words</button></th>
+    </tr>
+  </thead>
+  <tbody>
+    {{- range .pages }}
+    <tr>
+      <td class="date">{{ .Date.Format site.Params.dateFormat }}</td>
+      <td class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+      <td class="topics">{{ range $i, $topic := .GetTerms "tags" }}{{ if $i }}, {{ end }}{{ $topic.Title }}{{ end }}</td>
+      <td class="words">{{ lang.FormatNumber 0 .WordCount }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+<p class="none" hidden>No titles match. Try <a href="{{ "search/" | relURL }}">searching inside the posts</a>.</p>
+<button type="button" class="all" hidden>Show all {{ $total }} posts</button>
+
+{{ with resources.Get "js/listing.js" | minify }}<script>{{ .Content | safeJS }}</script>{{ end }}

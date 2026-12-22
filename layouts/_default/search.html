@@ -1,42 +1,57 @@
 {{ define "main" }}
-<header class="page-header">
+<header class="bars heading">
   <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="say">{{ . }}</p>{{ end }}
 </header>
-<section class="search-page">
-  <label class="search-label" for="search-input">Search</label>
-  <input id="search-input" type="search" placeholder="{{ .Params.placeholder | default "Search..." }}" autocomplete="off">
-  <div id="search-results" class="search-results"></div>
-</section>
+<form class="find" role="search">
+  <label>Find <input name="q" type="search" placeholder="{{ .Params.placeholder | default "Search..." }}" autocomplete="off"></label>
+  <output></output>
+</form>
+<ul class="rows hits"></ul>
 <script>
 (() => {
-  const input = document.getElementById('search-input');
-  const results = document.getElementById('search-results');
+  const form = document.querySelector('.find');
+  const input = form.elements.q;
+  const count = form.querySelector('output');
+  const hits = document.querySelector('.hits');
+  const limit = 20;
+  // Typed quotes are straight, printed ones are curly.
+  const plain = (text) => text.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
   let index = [];
 
-  const render = (items) => {
-    results.innerHTML = items.map((item) => `
-      <article class="post-entry">
-        <header class="entry-header"><h2><a href="${item.permalink}">${item.title}</a></h2></header>
-        <div class="entry-content">${item.summary || ''}</div>
-      </article>
-    `).join('');
+  const row = (item) => {
+    const link = document.createElement('a');
+    const date = document.createElement('span');
+    const about = document.createElement('p');
+    link.href = item.permalink;
+    date.textContent = item.date;
+    about.textContent = item.summary;
+    link.append(date, ` ${item.title}`, about);
+    const li = document.createElement('li');
+    li.append(link);
+    return li;
   };
+
+  const search = () => {
+    const query = plain(input.value.trim());
+    const found = query ? index.filter((item) => item.text.includes(query)) : [];
+    hits.replaceChildren(...found.slice(0, limit).map(row));
+    if (!query) count.textContent = '';
+    else if (found.length > limit) count.textContent = `First ${limit} of ${found.length} posts`;
+    else count.textContent = found.length === 1 ? '1 post' : `${found.length} posts`;
+  };
+
+  input.value = new URLSearchParams(location.search).get('q') || '';
+  input.addEventListener('input', search);
+  form.addEventListener('submit', (event) => event.preventDefault());
 
   fetch('{{ "index.json" | relURL }}')
     .then((response) => response.json())
-    .then((data) => { index = data; })
-    .catch(() => { results.textContent = 'Search index unavailable.'; });
-
-  input.addEventListener('input', () => {
-    const query = input.value.trim().toLowerCase();
-    if (!query) {
-      results.innerHTML = '';
-      return;
-    }
-    render(index.filter((item) =>
-      [item.title, item.summary, item.content].join(' ').toLowerCase().includes(query)
-    ).slice(0, 20));
-  });
+    .then((data) => {
+      index = data.map((item) => ({ ...item, text: plain([item.title, item.summary, item.content].join(' ')) }));
+      search();
+    })
+    .catch(() => { count.textContent = 'Search index unavailable.'; });
 })();
 </script>
 {{ end }}

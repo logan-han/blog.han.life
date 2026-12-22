@@ -1,0 +1,13 @@
+<footer class="foot">
+  <div>
+    <a href="https://han.life/">{{ .Site.Params.author }}</a>
+    {{- range .Site.Params.socialIcons }}
+    <a href="{{ .url }}">{{ .name }}</a>
+    {{- end }}
+  </div>
+  <nav aria-label="Browse">
+    {{- range .Site.Menus.main }}
+    <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+    {{- end }}
+  </nav>
+</footer>

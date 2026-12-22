@@ -1,0 +1,18 @@
+{{- /* Top bar. The listing points out to han.life and the profiles; every other page points
+       back to the listing. */ -}}
+<nav class="nav" aria-label="Main">
+  {{ if .IsHome }}
+  <a href="https://han.life/">han.life</a>
+  <div>
+    {{- range .Site.Params.socialIcons }}
+    <a href="{{ .url }}">{{ .name }}</a>
+    {{- end }}
+  </div>
+  {{ else }}
+  <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+  <div>
+    <a href="{{ .Site.Home.RelPermalink }}">All {{ len (partial "posts.html" .) }} posts</a>
+    <a class="wide-only" href="https://han.life/">han.life</a>
+  </div>
+  {{ end }}
+</nav>

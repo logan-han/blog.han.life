@@ -1,0 +1,101 @@
+# Block letters for the page titles. Each X is printed as the letter itself, so an L is
+# made of Ls. Every letter is seven rows high; add one here before a title needs it.
+
+A = '''
+  XXX
+ XX XX
+XX   XX
+XX   XX
+XXXXXXX
+XX   XX
+XX   XX'''
+
+E = '''
+XXXXXXX
+XX
+XX
+XXXXX
+XX
+XX
+XXXXXXX'''
+
+G = '''
+ XXXXX
+XX   XX
+XX
+XX XXXX
+XX   XX
+XX   XX
+ XXXXX'''
+
+L = '''
+XX
+XX
+XX
+XX
+XX
+XX
+XXXXXXX'''
+
+N = '''
+XX   XX
+XXX  XX
+XXXX XX
+XX XXXX
+XX  XXX
+XX   XX
+XX   XX'''
+
+O = '''
+ XXXXX
+XX   XX
+XX   XX
+XX   XX
+XX   XX
+XX   XX
+ XXXXX'''
+
+S = '''
+ XXXXX
+XX   XX
+XX
+ XXXXX
+     XX
+XX   XX
+ XXXXX'''
+
+T = '''
+XXXXXXX
+XXXXXXX
+  XXX
+  XXX
+  XXX
+  XXX
+  XXX'''
+
+"'" = '''
+XX
+XX
+X
+
+
+
+'''
+
+0 = '''
+ XXXXX
+XX   XX
+XX  XXX
+XX X XX
+XXX  XX
+XX   XX
+ XXXXX'''
+
+4 = '''
+XX   XX
+XX   XX
+XX   XX
+XXXXXXX
+     XX
+     XX
+     XX'''
