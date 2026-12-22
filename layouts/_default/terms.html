@@ -1,11 +1,11 @@
 {{ define "main" }}
-<header class="page-header">
+<header class="bars heading">
   <h1>{{ .Title }}</h1>
-  {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  {{ with .Description }}<p class="say">{{ . }}</p>{{ end }}
 </header>
-<div class="terms-tags">
-  {{ range .Data.Terms.Alphabetical }}
-  <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <sup>{{ .Count }}</sup></a>
-  {{ end }}
-</div>
+<ul class="rows terms">
+  {{- range .Data.Terms.Alphabetical }}
+  <li><a href="{{ .Page.RelPermalink }}"><b>{{ .Page.Title }}</b> <span>{{ .Page.Description }}</span> <i>{{ .Count }}</i></a></li>
+  {{- end }}
+</ul>
 {{ end }}

@@ -5,42 +5,33 @@ summarylength = 30
 enableEmoji = true
 enableRobotsTXT = true
 
-[pagination]
-pagerSize = 20
-
 [params]
 description = "Field notes on AWS, Linux, networking and automation from a Melbourne platform engineer."
 ogLocale = "en_AU"
 images = ["images/og-default.png"]
 author = "Logan Han"
-dateFormat = "2 January, 2006"
-hideFooter = true
+dateFormat = "2006-01-02"
 ShowReadingTime = true
 ShowPostNavLinks = true
-ShowBreadCrumbs = true
+ShowBreadCrumbs = true # in the schema only, the pages have no visible trail
 ShowWordCount = true
 showtoc = true
-tocopen = true
 
+# Links in the top bar and the footer, in order.
 [[params.socialIcons]]
-name = "linkedin"
-url = "http://linkedin.com/in/loganhan"
-
-[[params.socialIcons]]
-name = "github"
+name = "GitHub"
 url = "https://github.com/logan-han"
 
 [[params.socialIcons]]
-name = "email"
+name = "LinkedIn"
+url = "https://www.linkedin.com/in/loganhan"
+
+[[params.socialIcons]]
+name = "Email"
 url = "mailto:logan@thisdomain"
 
+# The other ways into the posts, shown in the footer. The home page lists them all.
 [menu]
-[[menu.main]]
-identifier = "posts"
-name = "Posts"
-url = "/posts/"
-weight = 10
-
 [[menu.main]]
 identifier = "tags"
 name = "Tags"
@@ -83,8 +74,7 @@ unsafe = true
 noClasses = false
 codeFences = true
 guessSyntax = true
-lineNos = true
-style = "github-dark"
+lineNos = false
 
 [services.googleAnalytics]
 ID = "G-CVEBFCXFSW"

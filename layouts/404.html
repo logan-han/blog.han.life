@@ -1,7 +1,10 @@
 {{ define "main" }}
-<header class="page-header">
-  <h1>Page not found</h1>
-  <p>That link is dead. The post may have moved when this site left WordPress.</p>
+<header class="bars">
+  <h1 class="visually-hidden">Page not found</h1>
+  <div class="letters" aria-hidden="true">
+    <pre>{{ partial "letters.html" "404" }}</pre>
+  </div>
+  <p class="say">That link is dead. The post may have moved when this site left WordPress.</p>
 </header>
-<p>Try the <a href="{{ "posts/" | relURL }}">posts</a>, the <a href="{{ "archives/" | relURL }}">archives</a>, or <a href="{{ "search/" | relURL }}">search</a>.</p>
+<p class="text">Try the <a href="{{ .Site.Home.RelPermalink }}">list of posts</a>, the <a href="{{ "archives/" | relURL }}">archives</a>, or <a href="{{ "search/" | relURL }}">search</a>.</p>
 {{ end }}

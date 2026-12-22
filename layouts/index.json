@@ -5,8 +5,9 @@
   {
     "title": {{ $page.Title | jsonify }},
     "permalink": {{ $page.RelPermalink | jsonify }},
-    "summary": {{ $page.Summary | plainify | jsonify }},
-    "content": {{ $page.Plain | jsonify }}
+    "date": {{ $page.Date.Format site.Params.dateFormat | jsonify }},
+    "summary": {{ or $page.Description ($page.Summary | plainify | htmlUnescape) | jsonify }},
+    "content": {{ $page.Plain | htmlUnescape | jsonify }}
   }
 {{- end }}
 ]

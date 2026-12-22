@@ -1,0 +1,18 @@
+{{- /* A word in block letters, each letter printed with itself: partial "letters.html" "Han".
+       The shapes live in data/letters.toml. Goes inside a <pre>. */ -}}
+{{- $rows := slice "" "" "" "" "" "" "" -}}
+{{- range $i, $letter := split (upper .) "" -}}
+  {{- $shape := index hugo.Data.letters $letter -}}
+  {{- if not $shape -}}{{- errorf "data/letters.toml has no shape for %q" $letter -}}{{- end -}}
+  {{- $lines := split $shape "\n" -}}
+  {{- $width := 0 -}}
+  {{- range $lines -}}{{- $width = math.Max $width (len .) | int -}}{{- end -}}
+  {{- $printed := slice -}}
+  {{- range $n, $row := $rows -}}
+    {{- $gap := cond (eq $i 0) "" "  " -}}
+    {{- $line := printf "%-*s" $width (index $lines $n) | replaceRE "X" $letter -}}
+    {{- $printed = $printed | append (print $row $gap $line) -}}
+  {{- end -}}
+  {{- $rows = $printed -}}
+{{- end -}}
+{{- range $n, $row := $rows -}}{{- if $n }}{{ "\n" }}{{ end -}}{{- strings.TrimRight " " $row -}}{{- end -}}

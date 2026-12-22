@@ -1,13 +1,7 @@
 {{ define "main" }}
-<header class="page-header">
+<header class="bars heading">
   <h1>{{ .Title }}</h1>
-  {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  {{ with .Description }}<p class="say">{{ . }}</p>{{ end }}
 </header>
-
-{{ $paginator := .Paginator }}
-{{ range $paginator.Pages }}
-  {{ partial "post-entry.html" . }}
-{{ end }}
-
-{{ partial "pagination.html" . }}
+{{ partial "listing.html" (dict "pages" .Pages "find" (eq .Kind "section")) }}
 {{ end }}
