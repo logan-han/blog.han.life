@@ -60,7 +60,7 @@
   all.addEventListener('click', () => {
     short = false;
     show();
-    body.rows[24].querySelector('a').focus();
+    body.rows[24]?.querySelector('a').focus();
   });
 
   if (form) {
