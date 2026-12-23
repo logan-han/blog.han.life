@@ -86,8 +86,13 @@ disableInlineCSS = true
 disableInlineCSS = true
 
 [imaging]
-quality = 85
 resampleFilter = "Lanczos"
+
+[imaging.jpeg]
+quality = 85
+
+[imaging.webp]
+quality = 85
 
 [outputs]
 home = ["HTML", "RSS", "JSON"]
