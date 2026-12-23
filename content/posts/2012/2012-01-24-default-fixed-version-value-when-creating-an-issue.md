@@ -14,10 +14,12 @@ SELECT ID, PROJECT, vname FROM projectversion;
 
 Once you found the ID for the specific version (i.e. 'Backlog'), you need to access to the 'Administration' > 'Fields' > 'Field Configuration' and click on the Edit link for the **Fix Version** field. Then, add the following code into the description field on that page:
 
-<script type="text/javascript"\>
+```html
+<script type="text/javascript">
 if (document.getElementById("fixVersions").value == "")
 { document.getElementById("fixVersions").value = "10005"; }
 
 </script>
+```
 
 Please change the value '10005' to the ID value that you found from the database.
