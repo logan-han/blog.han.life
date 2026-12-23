@@ -1,5 +1,5 @@
 ---
-title: Run a debug prob in a kubernetes cluster with gatekeeper
+title: Run a debug probe in a kubernetes cluster with gatekeeper
 date: 2023-10-27
 
 description: "When Gatekeeper blocks kubectl debug, kubectl run gets you the same throwaway shell, service account and all."
